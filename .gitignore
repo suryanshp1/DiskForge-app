@@ -55,3 +55,6 @@ coverage.html
 *.sqlite3
 *.sock
 *.log
+
+# Private internal planning docs
+PRD.md

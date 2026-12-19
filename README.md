@@ -155,7 +155,6 @@ To bump `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and
 ├── src-tauri/              # Tauri v2 Rust host, capabilities, icons, macOS integration
 ├── packaging/homebrew/     # Homebrew cask template (diskforge.rb)
 ├── script/                 # Packaging & version bump scripts (build-dmg.sh, bump-version.sh)
-├── PRD.md                  # Product Requirements Document & market/architecture spec
 ├── index.html              # Main dashboard entry
 └── hud.html                # Menu bar HUD entry
 ```
