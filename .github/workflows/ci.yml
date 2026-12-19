@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-and-test:
+    name: macOS Build & Test
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.0"
+          cache: false
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            src-tauri/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run Go core unit tests
+        working-directory: core
+        env:
+          CGO_ENABLED: "1"
+        run: go test -v ./...
+
+      - name: Run Svelte and TypeScript checks
+        run: pnpm check
+
+      - name: Build frontend bundle
+        run: pnpm build
+
+      - name: Build Go sidecar for Tauri externalBin
+        working-directory: core
+        env:
+          CGO_ENABLED: "1"
+          GOOS: darwin
+          GOARCH: arm64
+        run: |
+          mkdir -p ../src-tauri/binaries
+          go build -ldflags="-s -w" -o ../src-tauri/binaries/diskforge-core-aarch64-apple-darwin ./cmd/diskforge-core
+
+      - name: Check Rust Tauri host
+        working-directory: src-tauri
+        run: cargo check --locked
+
+      - name: Run Rust Tauri host tests
+        working-directory: src-tauri
+        run: cargo test --locked

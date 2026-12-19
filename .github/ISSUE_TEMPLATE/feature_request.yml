@@ -1,0 +1,36 @@
+name: Feature Request
+description: Propose a new cleanup module, container runtime, or UI enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What storage bloat or developer workflow pain point does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the target paths, native CLI/API commands, or UI behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: risk_tier
+    attributes:
+      label: Suggested risk tier
+      description: Which DiskForge safety tier fits this artifact?
+      options:
+        - Safe (purely regenerable cache/log)
+        - Review (slow to rebuild or selectively useful)
+        - Danger (data-bearing or requires double confirmation)
+        - Inspection only (read-only)
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or edge cases
+      description: Any hard-link/APFS clone implications, running-process guards, or false-positive risks?

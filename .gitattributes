@@ -1,0 +1,23 @@
+# Normalize text line endings to LF across macOS/Linux/CI
+* text=auto eol=lf
+
+# Source and scripts
+*.go text eol=lf
+*.rs text eol=lf
+*.ts text eol=lf
+*.js text eol=lf
+*.svelte text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+
+# Binary assets
+*.png binary
+*.icns binary
+*.ico binary
+*.dmg binary

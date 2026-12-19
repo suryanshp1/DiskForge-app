@@ -1,0 +1,57 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors & IDEs
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & signing secrets
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+
+# Node / pnpm / Vite / Svelte
+node_modules/
+dist/
+.svelte-kit/
+*.tsbuildinfo
+.pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/binaries/diskforge-core-*
+*.app/
+*.dmg
+release/
+
+# Go / CGO
+core/diskforge-core
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# Local databases, sockets & logs
+*.db
+*.sqlite
+*.sqlite3
+*.sock
+*.log
